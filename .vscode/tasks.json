@@ -1,0 +1,828 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    // ====================================================================
+    // Workspace
+    // ====================================================================
+    {
+      "label": "uv: Python Install",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "python",
+        "install",
+        "3.15"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "uv: Sync",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "sync",
+        "--all-packages"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "uv: Sync Locked",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "sync",
+        "--all-packages",
+        "--locked"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "uv: Lock",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "lock"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "uv: Lock Check",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "lock",
+        "--check"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "uv: Upgrade",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "lock",
+        "--upgrade"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "uv: Upgrade Package",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "lock",
+        "--upgrade-package",
+        "${input:packageName}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "uv: Tree",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "tree"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "uv: Tree Outdated",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "tree",
+        "--outdated"
+      ],
+      "problemMatcher": []
+    },
+    // ====================================================================
+    // Dependency Management
+    // ====================================================================
+    {
+      "label": "uv: Add Dependency",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "add",
+        "--package",
+        "${input:workspaceMember}",
+        "${input:packageName}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "uv: Add Dev Dependency",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "add",
+        "--dev",
+        "${input:packageName}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "uv: Remove Dependency",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "remove",
+        "--package",
+        "${input:workspaceMember}",
+        "${input:packageName}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "uv: Remove Dev Dependency",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "remove",
+        "--dev",
+        "${input:packageName}"
+      ],
+      "problemMatcher": []
+    },
+    // ====================================================================
+    // Ruff
+    // ====================================================================
+    {
+      "label": "Ruff: Check",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--all-packages",
+        "ruff",
+        "check",
+        "."
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Ruff: Fix",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--all-packages",
+        "ruff",
+        "check",
+        "--fix",
+        "."
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Ruff: Format",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--all-packages",
+        "ruff",
+        "format",
+        "."
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Ruff: Format Check",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--all-packages",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "problemMatcher": []
+    },
+    // ====================================================================
+    // MyPy
+    // ====================================================================
+    {
+      "label": "MyPy: Check",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--all-packages",
+        "mypy"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "MyPy: Check Member",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--all-packages",
+        "mypy",
+        "${input:memberPath}/src"
+      ],
+      "problemMatcher": []
+    },
+    // ====================================================================
+    // Import Linter
+    // ====================================================================
+    {
+      "label": "Import Linter: Check",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--all-packages",
+        "lint-imports"
+      ],
+      "problemMatcher": []
+    },
+    // ====================================================================
+    // pyscn
+    // ====================================================================
+    {
+      "label": "pyscn: Analyze",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--all-packages",
+        "pyscn",
+        "analyze",
+        "--html",
+        "--json",
+        "--no-open",
+        "apps",
+        "packages",
+        "services"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "pyscn: Analyze Member",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--all-packages",
+        "pyscn",
+        "analyze",
+        "--html",
+        "--json",
+        "--no-open",
+        "${input:memberPath}/src"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "pyscn: Check",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--all-packages",
+        "pyscn",
+        "check",
+        "--select",
+        "complexity,deadcode,clones,deps",
+        "--max-complexity",
+        "10",
+        "--max-cycles",
+        "0",
+        "apps",
+        "packages",
+        "services"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "pyscn: Check Member",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--all-packages",
+        "pyscn",
+        "check",
+        "--select",
+        "complexity,deadcode,clones,deps",
+        "--max-complexity",
+        "10",
+        "--max-cycles",
+        "0",
+        "${input:memberPath}/src"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "pyscn: Check Cycles",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--all-packages",
+        "pyscn",
+        "check",
+        "--select",
+        "deps",
+        "--max-cycles",
+        "0",
+        "apps",
+        "packages",
+        "services"
+      ],
+      "problemMatcher": []
+    },
+    // ====================================================================
+    // pytest
+    // ====================================================================
+    {
+      "label": "pytest: All",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--all-packages",
+        "pytest"
+      ],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "pytest: Member",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--all-packages",
+        "pytest",
+        "${input:memberPath}/tests",
+        "--no-cov"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "pytest: Current File",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--all-packages",
+        "pytest",
+        "${file}",
+        "--no-cov"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "pytest: Unit",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--all-packages",
+        "pytest",
+        "-m",
+        "unit",
+        "--no-cov"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "pytest: Integration",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--all-packages",
+        "pytest",
+        "-m",
+        "integration",
+        "--no-cov"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "pytest: E2E",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--all-packages",
+        "pytest",
+        "-m",
+        "e2e",
+        "--no-cov"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "pytest: Architecture",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--all-packages",
+        "pytest",
+        "-m",
+        "architecture",
+        "--no-cov"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "pytest: Migration",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--all-packages",
+        "pytest",
+        "-m",
+        "migration",
+        "--no-cov"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "pytest: Failed Only",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--all-packages",
+        "pytest",
+        "--lf",
+        "--no-cov"
+      ],
+      "problemMatcher": []
+    },
+    // ====================================================================
+    // Coverage
+    // ====================================================================
+    {
+      "label": "Coverage: Report",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "coverage",
+        "report"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Coverage: HTML",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "coverage",
+        "html"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Coverage: Erase",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "coverage",
+        "erase"
+      ],
+      "problemMatcher": []
+    },
+    // ====================================================================
+    // Alembic
+    // ====================================================================
+    {
+      "label": "Alembic: Revision",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--package",
+        "server-tool-${input:migrationService}",
+        "alembic",
+        "-c",
+        "services/${input:migrationService}/alembic.ini",
+        "revision",
+        "--autogenerate",
+        "-m",
+        "${input:migrationMessage}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Alembic: Upgrade",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--package",
+        "server-tool-${input:migrationService}",
+        "alembic",
+        "-c",
+        "services/${input:migrationService}/alembic.ini",
+        "upgrade",
+        "head"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Alembic: Downgrade",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--package",
+        "server-tool-${input:migrationService}",
+        "alembic",
+        "-c",
+        "services/${input:migrationService}/alembic.ini",
+        "downgrade",
+        "${input:migrationRevision}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Alembic: Current",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--package",
+        "server-tool-${input:migrationService}",
+        "alembic",
+        "-c",
+        "services/${input:migrationService}/alembic.ini",
+        "current"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Alembic: History",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--package",
+        "server-tool-${input:migrationService}",
+        "alembic",
+        "-c",
+        "services/${input:migrationService}/alembic.ini",
+        "history",
+        "--verbose"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Alembic: Heads",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--package",
+        "server-tool-${input:migrationService}",
+        "alembic",
+        "-c",
+        "services/${input:migrationService}/alembic.ini",
+        "heads"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Alembic: Check",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--package",
+        "server-tool-${input:migrationService}",
+        "alembic",
+        "-c",
+        "services/${input:migrationService}/alembic.ini",
+        "check"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Alembic: Upgrade All",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--all-packages",
+        "python",
+        "scripts/migrate_all.py"
+      ],
+      "problemMatcher": []
+    },
+    // ====================================================================
+    // Pre-commit
+    // ====================================================================
+    {
+      "label": "Pre-commit: Install",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "pre-commit",
+        "install"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Pre-commit: Run All",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "pre-commit",
+        "run",
+        "--all-files"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Pre-commit: Autoupdate",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "pre-commit",
+        "autoupdate"
+      ],
+      "problemMatcher": []
+    },
+    // ====================================================================
+    // Build
+    // ====================================================================
+    {
+      "label": "uv: Build All",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "build",
+        "--all-packages"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "uv: Build Member",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "build",
+        "--package",
+        "${input:workspaceMember}"
+      ],
+      "problemMatcher": []
+    },
+    // ====================================================================
+    // Application
+    // ====================================================================
+    {
+      "label": "Application: Discord Bot",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "run",
+        "--package",
+        "server-tool",
+        "start"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    // ====================================================================
+    // Composite Tasks
+    // ====================================================================
+    {
+      "label": "Workflow: Setup",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "uv: Python Install",
+        "uv: Sync",
+        "Pre-commit: Install"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Workflow: Format and Fix",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Ruff: Fix",
+        "Ruff: Format"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Workflow: Static Analysis",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "Ruff: Check",
+        "Ruff: Format Check",
+        "MyPy: Check",
+        "Import Linter: Check"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Workflow: Quality Check",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "uv: Lock Check",
+        "Workflow: Static Analysis",
+        "pytest: All"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Workflow: Development Start",
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "uv: Sync Locked",
+        "Alembic: Upgrade All",
+        "Application: Discord Bot"
+      ],
+      "problemMatcher": []
+    }
+  ],
+  // ========================================================================
+  // Task Inputs
+  // ========================================================================
+  "inputs": [
+    {
+      "id": "workspaceMember",
+      "type": "pickString",
+      "description": "Workspace Memberを選択してください",
+      "options": [
+        "server-tool-discord-bot",
+        "server-tool-shared-kernel",
+        "server-tool-persistence",
+        "server-tool-messaging",
+        "server-tool-discord-platform",
+        "server-tool-observability",
+        "server-tool-onboarding",
+        "server-tool-access-control"
+      ]
+    },
+    {
+      "id": "memberPath",
+      "type": "pickString",
+      "description": "対象ディレクトリを選択してください",
+      "options": [
+        "apps/discord-bot",
+        "packages/shared-kernel",
+        "packages/persistence",
+        "packages/messaging",
+        "packages/discord-platform",
+        "packages/observability",
+        "services/onboarding",
+        "services/access-control"
+      ]
+    },
+    {
+      "id": "packageName",
+      "type": "promptString",
+      "description": "パッケージ名を入力してください"
+    },
+    {
+      "id": "migrationService",
+      "type": "pickString",
+      "description": "マイグレーション対象サービスを選択してください",
+      "options": [
+        "onboarding",
+        "access-control"
+      ]
+    },
+    {
+      "id": "migrationMessage",
+      "type": "promptString",
+      "description": "マイグレーションメッセージを入力してください"
+    },
+    {
+      "id": "migrationRevision",
+      "type": "promptString",
+      "description": "ダウングレード先のリビジョンを入力してください",
+      "default": "-1"
+    }
+  ]
+}

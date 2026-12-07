@@ -1,0 +1,192 @@
+{
+  "name": "server-tool",
+  "dockerComposeFile": "compose.yaml",
+  "service": "devcontainer",
+  "workspaceFolder": "/workspaces/server-tool",
+  "shutdownAction": "stopCompose",
+  "remoteUser": "vscode",
+  "postCreateCommand": "uv sync --frozen --all-groups --all-packages && uv run pre-commit install",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.mypy-type-checker",
+        "charliermarsh.ruff",
+        "njpwerner.autodocstring",
+        "cweijan.vscode-postgresql-client2",
+        "spmeesseman.vscode-taskexplorer"
+      ],
+      "settings": {
+        "[python]": {
+          "editor.codeActionsOnSave": {
+            "source.fixAll.ruff": "explicit",
+            "source.organizeImports.ruff": "explicit"
+          },
+          "editor.cursorStyle": "line-thin",
+          "editor.defaultFormatter": "charliermarsh.ruff",
+          "editor.formatOnSave": true,
+          "editor.fontSize": 17,
+          "editor.insertSpaces": true,
+          "editor.renderWhitespace": "all",
+          "editor.tabSize": 4,
+          "files.eol": "\n",
+          "files.trimTrailingWhitespace": true
+        },
+        "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python",
+        "python.terminal.activateEnvironment": true,
+        "python.envFile": "${containerWorkspaceFolder}/.devcontainer/.env",
+        "python.analysis.autoImportCompletions": true,
+        "python.analysis.autoSearchPaths": true,
+        "python.analysis.extraPaths": [
+          "./apps/discord-bot/src",
+          "./packages/shared-kernel/src",
+          "./packages/persistence/src",
+          "./packages/messaging/src",
+          "./packages/discord-platform/src",
+          "./packages/observability/src",
+          "./services/onboarding/src",
+          "./services/access-control/src"
+        ],
+        "python.analysis.exclude": [
+          "**/.venv/**",
+          "**/.mypy_cache/**",
+          "**/.pytest_cache/**",
+          "**/.ruff_cache/**",
+          "**/__pycache__/**",
+          "**/htmlcov/**",
+          "**/build/**",
+          "**/dist/**"
+        ],
+        "python.analysis.typeCheckingMode": "basic",
+        "python.analysis.diagnosticMode": "workspace",
+        "python.analysis.useLibraryCodeForTypes": true,
+        "mypy-type-checker.enabled": true,
+        "mypy-type-checker.importStrategy": "fromEnvironment",
+        "mypy-type-checker.interpreter": [
+          "${containerWorkspaceFolder}/.venv/bin/python"
+        ],
+        "mypy-type-checker.path": [
+          "${containerWorkspaceFolder}/.venv/bin/mypy"
+        ],
+        "mypy-type-checker.cwd": "${containerWorkspaceFolder}",
+        "mypy-type-checker.reportingScope": "workspace",
+        "mypy-type-checker.args": [
+          "--config-file",
+          "${containerWorkspaceFolder}/pyproject.toml"
+        ],
+        "ruff.enable": true,
+        "ruff.lint.enable": true,
+        "ruff.importStrategy": "fromEnvironment",
+        "ruff.path": [
+          "${containerWorkspaceFolder}/.venv/bin/ruff"
+        ],
+        "ruff.configuration": "${containerWorkspaceFolder}/pyproject.toml",
+        "ruff.configurationPreference": "filesystemFirst",
+        "python.testing.cwd": "${containerWorkspaceFolder}",
+        "python.testing.pytestArgs": [
+          "--no-cov"
+        ],
+        "python.testing.unittestEnabled": false,
+        "python.testing.pytestEnabled": true,
+        "python.testing.autoTestDiscoverOnSaveEnabled": true,
+        "autoDocstring.docstringFormat": "google",
+        "autoDocstring.generateDocstringOnEnter": true,
+        "autoDocstring.includeExtendedSummary": false,
+        "autoDocstring.includeName": false,
+        "autoDocstring.startOnNewLine": false,
+        "autoDocstring.guessTypes": false,
+        "autoDocstring.quoteStyle": "\"\"\"",
+        "[json]": {
+          "editor.defaultFormatter": "vscode.json-language-features",
+          "editor.formatOnSave": true,
+          "editor.tabSize": 4
+        },
+        "[jsonc]": {
+          "editor.defaultFormatter": "vscode.json-language-features",
+          "editor.formatOnSave": true,
+          "editor.tabSize": 4
+        },
+        "files.eol": "\n",
+        "files.insertFinalNewline": true,
+        "files.trimFinalNewlines": true,
+        "files.trimTrailingWhitespace": true,
+        "chat.editor.fontSize": 17,
+        "debug.console.fontSize": 17,
+        "markdown.preview.fontSize": 17,
+        "scm.inputFontSize": 17,
+        "terminal.integrated.fontSize": 17,
+        "files.watcherExclude": {
+          "**/.venv/**": true,
+          "**/.mypy_cache/**": true,
+          "**/.pytest_cache/**": true,
+          "**/.ruff_cache/**": true,
+          "**/__pycache__/**": true,
+          "**/htmlcov/**": true,
+          "**/build/**": true,
+          "**/dist/**": true
+        },
+        "search.exclude": {
+          "**/.venv": true,
+          "**/.mypy_cache": true,
+          "**/.pytest_cache": true,
+          "**/.ruff_cache": true,
+          "**/__pycache__": true,
+          "**/htmlcov": true,
+          "**/build": true,
+          "**/dist": true,
+          "**/*.egg-info": true
+        },
+        "extensions.experimental.affinity": {
+          "openai.chatgpt": 1
+        },
+        "terminal.integrated.cwd": "${containerWorkspaceFolder}",
+        "launch": {
+          "configurations": [
+            {
+              "name": "Discord BOT: Debug",
+              "type": "debugpy",
+              "request": "launch",
+              "module": "server_tool",
+              "cwd": "${containerWorkspaceFolder}",
+              "envFile": "${containerWorkspaceFolder}/.devcontainer/.env",
+              "console": "integratedTerminal",
+              "justMyCode": true,
+              "subProcess": true,
+              "preLaunchTask": "uv: Sync Locked"
+            },
+            {
+              "name": "pytest: Current File",
+              "type": "debugpy",
+              "request": "launch",
+              "module": "pytest",
+              "args": [
+                "${file}",
+                "--no-cov",
+                "-v"
+              ],
+              "cwd": "${containerWorkspaceFolder}",
+              "envFile": "${containerWorkspaceFolder}/.devcontainer/.env",
+              "console": "integratedTerminal",
+              "justMyCode": true
+            },
+            {
+              "name": "pytest: All",
+              "type": "debugpy",
+              "request": "launch",
+              "module": "pytest",
+              "args": [
+                "--no-cov",
+                "-v"
+              ],
+              "cwd": "${containerWorkspaceFolder}",
+              "envFile": "${containerWorkspaceFolder}/.devcontainer/.env",
+              "console": "integratedTerminal",
+              "justMyCode": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

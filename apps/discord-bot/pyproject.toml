@@ -1,0 +1,54 @@
+###############################################################################
+# プロジェクト設定
+###############################################################################
+[project]
+name = "server-tool"
+version = "1.0.0"
+description = "コミュニティ運営用DiscordBotの実行アプリケーション"
+requires-python = ">=3.15"
+
+dependencies = [
+    "discord.py>=2.7.1",
+    "pydantic-settings>=2.16.4",
+    "server-tool-access-control>=1.0.0",
+    "server-tool-discord-platform>=1.0.0",
+    "server-tool-messaging>=1.0.0",
+    "server-tool-observability>=1.0.0",
+    "server-tool-onboarding>=1.0.0",
+    "server-tool-persistence>=1.0.0",
+    "server-tool-observability>=1.0.0",
+]
+
+###############################################################################
+# エントリーポイント設定
+###############################################################################
+[project.scripts]
+start = "server_tool.__main__:main"
+
+###############################################################################
+# Workspace 依存関係
+###############################################################################
+[tool.uv.sources]
+server-tool-access-control = { workspace = true }
+server-tool-discord-platform = { workspace = true }
+server-tool-messaging = { workspace = true }
+server-tool-onboarding = { workspace = true }
+server-tool-persistence = { workspace = true }
+server-tool-observability = { workspace = true }
+
+###############################################################################
+# ビルドシステム設定
+###############################################################################
+[build-system]
+requires = [
+    "hatchling>=1.33.0",
+]
+build-backend = "hatchling.build"
+
+###############################################################################
+# Hatchling 設定
+###############################################################################
+[tool.hatch.build.targets.wheel]
+packages = [
+    "src/server_tool",
+]

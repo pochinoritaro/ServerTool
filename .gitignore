@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+*.env
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.uv-cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Build artifacts
+build/
+dist/
+site/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# Jupyter / interactive
+.ipynb_checkpoints/
+
+# OS / editor local files
+.DS_Store
+Thumbs.db
+.idea/
+.codex/
+
+# Logs
+*.log
+logs/
+
+# Model outputs
+models/checkpoints/
+models/**/*.pt
+models/**/*.pth
+models/**/*.ckpt
+models/**/*.onnx
+
+# Generated datasets
+data/processed/
+
+# Large raw/source data archives
+data/**/*.jsonl
+data/**/*.pt
+
+# DB
+*.db
+
+# Other
+.VSCodeCounter/

@@ -1,0 +1,504 @@
+###############################################################################
+# ワークスペース設定
+###############################################################################
+[project]
+name = "server-tool-workspace"
+version = "1.0.0"
+description = "コミュニティの運営を助けるDiscordBot"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = [
+    "apps/*",
+    "packages/*",
+    "services/*",
+]
+
+###############################################################################
+# 開発用依存関係
+###############################################################################
+[dependency-groups]
+dev = [
+    "coverage>=7.18.0",
+    "pyscn>=1.33.4",
+    "import-linter>=2.17",
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+    "pytest-env>=1.9.0",
+    "ruff>=0.17.6",
+    "server-tool-testing>=1.0.0",
+]
+
+[tool.uv.sources]
+server-tool-testing = { workspace = true }
+
+###############################################################################
+# Ruff 設定
+###############################################################################
+[tool.ruff]
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".git-rewrite",
+    ".hg",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    "__pysrc__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+    "venv",
+]
+line-length = 79
+indent-width = 4
+target-version = "py315"
+
+###############################################################################
+# Ruff Linter 設定
+###############################################################################
+[tool.ruff.lint]
+select = ["ALL"]
+
+ignore = [
+    # Windowsのbind mountでは通常ファイルも実行可能に見えるため除外
+    "EXE001",
+    "EXE002",
+
+    # printを許可
+    "T201",
+
+    # 日本語docstringとの相性を考慮
+    "D400",
+    "D403",
+    "D415",
+
+    # ネストされたクラスにdocstringを要求しない
+    "D106",
+
+    # Googleスタイルのdocstringとの競合
+    "D203",
+    "D213",
+
+    # コメントアウトコードを許容
+    "ERA001",
+
+    # 一時変数を経由したreturnを許容
+    "RET504",
+
+    # Ruff formatterと競合
+    "COM812",
+
+    # TODOコメントはIssue管理に使用するため許可
+    "FIX002",
+]
+
+fixable = ["ALL"]
+unfixable = []
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**/*.py" = [
+    "ARG001",
+    "S101",
+    "S105",
+    "SLF001",
+    "INP001",
+]
+
+"**/__init__.py" = [
+    "F401",
+    "D104",
+]
+
+"services/*/migrations/env.py" = [
+    "INP001",
+]
+
+"services/*/migrations/versions/*.py" = [
+    "CPY001",
+    "D100",
+    "D103",
+    "E501",
+    "INP001",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.flake8-annotations]
+allow-star-arg-any = true
+
+###############################################################################
+# Ruff Formatter 設定
+###############################################################################
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "lf"
+docstring-code-format = true
+
+###############################################################################
+# pytest 設定
+###############################################################################
+[tool.pytest.ini_options]
+minversion = "9.0"
+strict = true
+
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+asyncio_default_test_loop_scope = "function"
+
+testpaths = [
+    "apps",
+    "packages",
+    "services",
+    "tests",
+]
+
+python_files = [
+    "test_*.py",
+    "*_test.py",
+]
+
+python_classes = [
+    "Test*",
+]
+
+python_functions = [
+    "test_*",
+]
+
+addopts = [
+    "-v",
+    "-ra",
+    "--import-mode=importlib",
+    "--cov",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+    "--strict-markers",
+    "--cov-fail-under=80",
+]
+
+markers = [
+    "unit: ユニットテスト",
+    "integration: 結合テスト",
+    "e2e: E2Eテスト",
+    "architecture: アーキテクチャテスト",
+    "migration: マイグレーションテスト",
+    "reg: リグレッションテスト",
+    "base: 基底クラス、抽象クラスのテスト",
+    "v1_0_0: v1.0.0で追加されたテスト",
+]
+
+###############################################################################
+# Coverage 設定
+###############################################################################
+[tool.coverage.run]
+branch = true
+relative_files = true
+
+source = [
+    "apps",
+    "packages",
+    "services",
+]
+
+omit = [
+    "**/tests/**",
+    "services/*/migrations/**",
+    "**/__main__.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+skip_empty = true
+precision = 2
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+###############################################################################
+# MyPy 設定
+###############################################################################
+[tool.mypy]
+python_version = "3.15"
+
+strict = true
+explicit_package_bases = true
+namespace_packages = true
+
+warn_unreachable = true
+warn_unused_configs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_return_any = true
+
+show_error_codes = true
+show_column_numbers = true
+pretty = true
+
+files = [
+    "apps",
+    "packages",
+    "services",
+]
+
+exclude = [
+    "(^|/)migrations/versions/",
+    "(^|/)build/",
+    "(^|/)dist/",
+]
+
+###############################################################################
+# pyscn 設定
+###############################################################################
+[tool.pyscn.output]
+format = "text"                 # 出力形式のデフォルト: text, json, yaml, csv, html
+show_details = false             # 詳細な内訳を表示するか
+sort_by = "complexity"           # デフォルトのソート順: name, complexity, risk
+min_complexity = 1               # 報告する最小複雑度
+directory = ""                   # レポート出力ディレクトリ (空 = カレントディレクトリ)
+
+###############################################################################
+# 複雑度解析
+###############################################################################
+[tool.pyscn.complexity]
+enabled = true                   # 複雑度解析を有効化
+low_threshold = 9                # 複雑度 ≤ 9 の関数は低リスク
+medium_threshold = 19            # 複雑度 10-19 の関数は中リスク、複雑度 ≥ 20 は高リスク
+max_complexity = 0               # 許容最大複雑度 (0 = 無制限)
+report_unchanged = true          # 複雑度 = 1 の関数も報告
+
+###############################################################################
+# デッドコード検出
+###############################################################################
+[tool.pyscn.dead_code]
+enabled = true                   # デッドコード検出を有効化
+min_severity = "warning"         # 報告する最小重大度: critical, warning, info
+show_context = false             # コードの前後のコンテキストを表示
+context_lines = 3                # 表示するコンテキスト行数
+sort_by = "severity"             # ソート方法: severity, line, file, function
+
+# 検出対象オプション
+detect_after_return = true       # return 後のコード
+detect_after_break = true        # break 後のコード
+detect_after_continue = true     # continue 後のコード
+detect_after_raise = true        # raise 後のコード
+detect_unreachable_branches = true # 到達不能な条件分岐
+
+# 無視するパターン（正規表現）
+ignore_patterns = []
+
+###############################################################################
+# クローン検出
+###############################################################################
+[tool.pyscn.clones]
+# 解析設定
+min_lines = 5                    # クローン候補の最小行数
+min_nodes = 10                   # クローン候補の最小 AST ノード数
+max_edit_distance = 50.0         # 許容される最大編集距離
+ignore_literals = false          # リテラル値の違いを無視
+ignore_identifiers = false       # 識別子名の違いを無視
+cost_model_type = "python"       # コストモデル: default, python, weighted
+
+# クローンタイプ分類の閾値設定 (0.0 - 1.0)
+type1_threshold = 0.98           # タイプ1: 完全一致コード（空白・コメント除く）
+type2_threshold = 0.95           # タイプ2: 構文的に一致（識別子が異なる）
+type3_threshold = 0.85           # タイプ3: 構文的に類似（小規模修正）
+type4_threshold = 0.70           # タイプ4: 機能的に類似（構文は異なる）
+similarity_threshold = 0.8       # 一般的な最低類似度の閾値
+
+# フィルタリング設定
+min_similarity = 0.0             # 報告する最小類似度
+max_similarity = 1.0             # 報告する最大類似度
+enabled_clone_types = [
+    "type1",
+	"type2",
+	"type3",
+	"type4"
+] # 検出対象のクローンタイプ
+max_results = 10000              # 最大結果数 (0 = 無制限)
+
+# グルーピング設定
+grouping_mode = "connected"      # グループ化モード: connected, star, complete_linkage, k_core
+grouping_threshold = 0.85        # グループ化の閾値
+k_core_k = 2                     # K-core パラメータ
+
+# LSH（局所性敏感ハッシュ）加速設定
+lsh_enabled = "auto"             # LSHを有効化: true, false, auto（プロジェクト規模に応じて自動判断）
+lsh_auto_threshold = 500         # 500フラグメント以上のプロジェクトで自動有効化
+lsh_similarity_threshold = 0.50  # LSH類似度の閾値
+lsh_bands = 32                   # LSHバンド数
+lsh_rows = 4                     # バンドあたりの行数
+lsh_hashes = 128                 # ハッシュ関数の数
+
+# パフォーマンス設定
+max_memory_mb = 100              # メモリ上限(MB) (0 = 無制限)
+batch_size = 100                 # バッチ処理サイズ
+enable_batching = true           # 大規模プロジェクト向けバッチ処理を有効化
+max_goroutines = 4               # 最大同時実行ゴルーチン数
+timeout_seconds = 300            # クローン解析のタイムアウト秒数
+
+# 出力設定
+show_details = false             # 詳細なクローン情報を表示
+show_content = false             # 出力にソースコード内容を含める
+sort_by = "similarity"           # ソート方法: similarity, size, location, type
+group_clones = true              # 関連するクローンをグループ化
+
+###############################################################################
+# CBO（オブジェクト間結合度）解析
+###############################################################################
+[tool.pyscn.cbo]
+enabled = true                   # CBO解析を有効化
+low_threshold = 5                # CBO値 ≤ 5 は低リスク
+medium_threshold = 10            # CBO値 6-10 は中リスク、CBO値 > 10 は高リスク
+include_builtins = false         # 組み込み型の依存関係を含めるか
+include_imports = true           # インポートされたモジュール依存関係を含めるか
+min_cbo = 0                      # 報告する最小 CBO
+show_zeros = false               # CBO = 0 のクラスを含めるか
+
+###############################################################################
+# 解析設定
+###############################################################################
+[tool.pyscn.analysis]
+recursive = true                 # ディレクトリを再帰的に解析
+follow_symlinks = false          # シンボリックリンクをたどるか
+include_patterns = ["**/*.py"]   # 解析対象ファイルのパターン
+exclude_patterns = [             # 除外するファイルパターン
+    "**/test_*.py",
+    "**/*_test.py",
+    "**/__pycache__/*",
+    "**/*.pyc",
+    "**/.pytest_cache/",
+    ".tox/",
+    "venv/",
+    "env/",
+    ".venv/",
+    ".env/"
+]
+
+###############################################################################
+# アーキテクチャ検証
+###############################################################################
+# アーキテクチャ層を定義し、依存関係を検証
+[tool.pyscn.architecture]
+enabled = true
+validate_layers = true
+
+[[tool.pyscn.architecture.layers]]
+name = "presentation"
+packages = [
+    "presentation",
+]
+
+[[tool.pyscn.architecture.layers]]
+name = "application"
+packages = [
+    "application",
+]
+
+[[tool.pyscn.architecture.layers]]
+name = "domain"
+packages = [
+    "domain",
+]
+
+[[tool.pyscn.architecture.layers]]
+name = "infrastructure"
+packages = [
+    "infrastructure",
+]
+
+[[tool.pyscn.architecture.layers]]
+name = "bootstrap"
+packages = [
+    "bootstrap",
+]
+
+[[tool.pyscn.architecture.rules]]
+from = "presentation"
+allow = [
+    "presentation",
+	"application",
+]
+
+[[tool.pyscn.architecture.rules]]
+from = "application"
+allow = [
+    "application",
+	"domain",
+]
+
+[[tool.pyscn.architecture.rules]]
+from = "domain"
+allow = [
+    "domain",
+]
+
+[[tool.pyscn.architecture.rules]]
+from = "infrastructure"
+allow = [
+    "infrastructure",
+	"domain",
+	"application"
+]
+
+[[tool.pyscn.architecture.rules]]
+from = "bootstrap"
+allow = [
+    "bootstrap",
+	"presentation",
+	"application",
+	"domain",
+	"infrastructure"
+]
+
+###############################################################################
+# 例：設定
+###############################################################################
+# 一般的なユースケース向けに、必要に応じてコメント解除・修正して使用します
+
+# # 厳格モード - いかなる問題も検出したら失敗
+# [complexity]
+# max_complexity = 10
+# [dead_code]
+# min_severity = "critical"
+#
+# # 緩和モード - 重大な問題のみ検出
+# [complexity]
+# low_threshold = 15
+# medium_threshold = 25
+# [dead_code]
+# min_severity = "warning"
+#
+# # クローン検出 - 完全一致に注力
+# [clones]
+# similarity_threshold = 0.95
+# enabled_clone_types = ["type1", "type2"]
+#
+# # 大規模コードベース向けパフォーマンス最適化
+# [clones]
+# max_goroutines = 8
+# max_memory_mb = 1024
+# min_lines = 10
+# min_nodes = 20
+# lsh_enabled = true

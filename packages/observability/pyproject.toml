@@ -1,0 +1,35 @@
+###############################################################################
+# プロジェクト設定
+###############################################################################
+[project]
+name = "server-tool-observability"
+version = "1.0.0"
+description = "ログ、メトリクスおよび分散トレーシングの共通基盤"
+requires-python = ">=3.15"
+
+dependencies = [
+    "opentelemetry-api>=1.46.1",
+    "opentelemetry-exporter-otlp-proto-grpc>=1.46.1",
+    "opentelemetry-instrumentation-aio-pika>=0.67b1",
+    "opentelemetry-instrumentation-asyncpg>=0.67b1",
+    "opentelemetry-instrumentation-sqlalchemy>=0.67b1",
+    "opentelemetry-sdk>=1.46.1",
+    "structlog>=26.1.0",
+]
+
+###############################################################################
+# ビルドシステム設定
+###############################################################################
+[build-system]
+requires = [
+    "hatchling>=1.33.0",
+]
+build-backend = "hatchling.build"
+
+###############################################################################
+# Hatchling 設定
+###############################################################################
+[tool.hatch.build.targets.wheel]
+packages = [
+    "src/observability",
+]

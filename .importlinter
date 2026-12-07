@@ -1,0 +1,248 @@
+###############################################################################
+# Import Linter 設定
+###############################################################################
+[importlinter]
+root_packages =
+    server_tool
+    shared_kernel
+    persistence
+    messaging
+    discord_platform
+    observability
+    onboarding
+    access_control
+    contracts
+    security
+    testing
+
+include_external_packages = True
+
+###############################################################################
+# サービス間の依存禁止
+###############################################################################
+[importlinter:contract:service-independence]
+name = サービス間の直接依存を禁止
+type = independence
+modules =
+    onboarding
+    access_control
+
+###############################################################################
+# 共通パッケージからサービスへの依存禁止
+###############################################################################
+[importlinter:contract:packages-to-services]
+name = 共通パッケージからサービスへの依存を禁止
+type = forbidden
+source_modules =
+    shared_kernel
+    persistence
+    messaging
+    discord_platform
+    observability
+forbidden_modules =
+    onboarding
+    access_control
+
+###############################################################################
+# サービスおよび共通パッケージからアプリケーションへの依存禁止
+###############################################################################
+[importlinter:contract:application-independence]
+name = Composition Rootへの逆方向依存を禁止
+type = forbidden
+source_modules =
+    shared_kernel
+    persistence
+    messaging
+    discord_platform
+    observability
+    onboarding
+    access_control
+forbidden_modules =
+    server_tool
+
+###############################################################################
+# Shared Kernel の独立性
+###############################################################################
+[importlinter:contract:shared-kernel-independence]
+name = Shared Kernelの独立性を保証
+type = forbidden
+source_modules =
+    shared_kernel
+forbidden_modules =
+    persistence
+    messaging
+    discord_platform
+    observability
+
+###############################################################################
+# Observability の独立性
+###############################################################################
+[importlinter:contract:observability-independence]
+name = Observabilityの独立性を保証
+type = forbidden
+source_modules =
+    observability
+forbidden_modules =
+    shared_kernel
+    persistence
+    messaging
+    discord_platform
+
+###############################################################################
+# Discord Platform の独立性
+###############################################################################
+[importlinter:contract:discord-platform-independence]
+name = Discord Platformの独立性を保証
+type = forbidden
+source_modules =
+    discord_platform
+forbidden_modules =
+    shared_kernel
+    persistence
+    messaging
+    observability
+
+###############################################################################
+# Persistence の依存制御
+###############################################################################
+[importlinter:contract:persistence-dependencies]
+name = Persistenceの依存先を制限
+type = forbidden
+source_modules =
+    persistence
+forbidden_modules =
+    messaging
+    discord_platform
+    observability
+
+###############################################################################
+# Messaging の依存制御
+###############################################################################
+[importlinter:contract:messaging-dependencies]
+name = Messagingの依存先を制限
+type = forbidden
+source_modules =
+    messaging
+forbidden_modules =
+    persistence
+    discord_platform
+    observability
+
+###############################################################################
+# DDD レイヤー制約
+###############################################################################
+[importlinter:contract:ddd-layers]
+name = 各サービスのDDDレイヤー境界を保証
+type = layers
+containers =
+    onboarding
+    access_control
+layers =
+    presentation | infrastructure
+    application
+    domain
+
+###############################################################################
+# Domain 層の外部依存禁止
+###############################################################################
+[importlinter:contract:domain-purity]
+name = Domain層の技術基盤への依存を禁止
+type = forbidden
+source_modules =
+    onboarding.domain
+    access_control.domain
+    shared_kernel.domain
+forbidden_modules =
+    discord
+    discord_platform
+    sqlmodel
+    sqlalchemy
+    asyncpg
+    alembic
+    pydantic
+    persistence
+    messaging
+    observability
+    structlog
+    opentelemetry
+
+###############################################################################
+# Application 層の具体的な技術基盤への依存禁止
+###############################################################################
+[importlinter:contract:application-purity]
+name = Application層の具体的な技術基盤への依存を禁止
+type = forbidden
+source_modules =
+    onboarding.application
+    access_control.application
+forbidden_modules =
+    discord
+    discord_platform
+    sqlmodel
+    sqlalchemy
+    asyncpg
+    alembic
+    persistence
+    observability
+    structlog
+    opentelemetry
+
+###############################################################################
+# Presentation 層の永続化基盤への依存禁止
+###############################################################################
+[importlinter:contract:presentation-purity]
+name = Presentation層から永続化基盤への直接依存を禁止
+type = forbidden
+source_modules =
+    onboarding.presentation
+    access_control.presentation
+forbidden_modules =
+    persistence
+    sqlmodel
+    sqlalchemy
+    asyncpg
+    alembic
+
+###############################################################################
+# Testingへの実行時依存禁止
+###############################################################################
+[importlinter:contract:testing-isolation]
+name = 実行時パッケージからTestingへの依存を禁止
+type = forbidden
+
+source_modules =
+    server_tool
+    onboarding
+    access_control
+    shared_kernel
+    contracts
+    messaging
+    persistence
+    discord_platform
+    observability
+    security
+
+forbidden_modules =
+    testing
+
+###############################################################################
+# Securityの独立性
+###############################################################################
+[importlinter:contract:security-independence]
+name = Securityの独立性を保証
+type = forbidden
+
+source_modules =
+    security
+
+forbidden_modules =
+    server_tool
+    onboarding
+    access_control
+    shared_kernel
+    contracts
+    messaging
+    persistence
+    discord_platform
+    observability
+    testing
