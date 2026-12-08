@@ -5,6 +5,7 @@
 name = "server-tool-persistence"
 version = "1.0.0"
 description = "SQLModelを使用した非同期データベース永続化基盤"
+readme = "README.md"
 requires-python = ">=3.15"
 
 dependencies = [
