@@ -59,7 +59,8 @@
           "**/dist/**"
         ],
         "python.analysis.typeCheckingMode": "basic",
-        "python.analysis.diagnosticMode": "workspace",
+        "python.analysis.diagnosticMode": "openFilesOnly",
+        "python.analysis.indexing": false,
         "python.analysis.useLibraryCodeForTypes": true,
         "mypy-type-checker.enabled": true,
         "mypy-type-checker.importStrategy": "fromEnvironment",

@@ -5,8 +5,31 @@
 name = "server-tool-shared-kernel"
 version = "1.0.0"
 description = "各サービスで共有するドメインモデルおよび抽象型"
+readme = "README.md"
+license = "LicenseRef-Private"
+authors = [
+    { name = "pochimoritaro", email = "pochimoritaro@gmail.com" },
+]
+keywords = [
+    "domain-driven-design",
+    "shared-kernel",
+    "server-tool",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Private :: Do Not Upload",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.15",
+    "Typing :: Typed",
+]
 requires-python = ">=3.15"
-dependencies = []
+dependencies = [
+    "pydantic>=2.14.4,<3",
+]
+
+[project.urls]
+Repository = "https://github.com/pochinoritaro/ServerTool"
+Issues = "https://github.com/pochinoritaro/ServerTool/issues"
 
 ###############################################################################
 # ビルドシステム設定

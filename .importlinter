@@ -165,6 +165,11 @@ forbidden_modules =
     observability
     structlog
     opentelemetry
+ignore_imports =
+    shared_kernel.domain.aggregate_root -> pydantic
+    shared_kernel.domain.domain_event -> pydantic
+    shared_kernel.domain.entity -> pydantic
+    shared_kernel.domain.value_object -> pydantic
 
 ###############################################################################
 # Application 層の具体的な技術基盤への依存禁止

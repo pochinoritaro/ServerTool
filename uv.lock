@@ -1434,6 +1434,12 @@ requires-dist = [{ name = "pydantic", specifier = ">=2.14.4" }]
 name = "server-tool-shared-kernel"
 version = "1.0.0"
 source = { editable = "packages/shared-kernel" }
+dependencies = [
+    { name = "pydantic" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "pydantic", specifier = ">=2.14.4,<3" }]
 
 [[package]]
 name = "server-tool-testing"
